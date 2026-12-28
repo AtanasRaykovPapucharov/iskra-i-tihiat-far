@@ -155,7 +155,7 @@ export class Renderer {
     g.globalAlpha = 1
     // стрелка към най-близкия незапален фенер или кутията
     if (!L.boss && !this.demo && e.state === 'play') {
-      const goal = e.lamps.find((l) => !l.on) || e.box; const gx = goal.x - ox; const gy = goal.y - 40 - oy
+      const goal = e.lamps.filter((l) => !l.on).sort((a, b) => Math.hypot(a.x - h.x, a.y - h.y) - Math.hypot(b.x - h.x, b.y - h.y))[0] || e.box; const gx = goal.x - ox; const gy = goal.y - 40 - oy
       if (gx < 0 || gx > vw || gy < 0 || gy > vh) { const a = Math.atan2(gy - vh / 2, gx - vw / 2); const X = ox + Math.max(24, Math.min(vw - 24, gx)); const Y = oy + Math.max(76, Math.min(vh - 30, gy)); g.save(); g.translate(X, Y); g.rotate(a); g.scale(1 + Math.sin(t * 5) * 0.08, 1); g.fillStyle = '#ffc93f'; g.strokeStyle = '#23303d'; g.lineWidth = 2.4; g.lineJoin = 'round'; g.beginPath(); g.moveTo(13, 0); g.lineTo(-8, -11); g.lineTo(-3, 0); g.lineTo(-8, 11); g.closePath(); g.fill(); g.stroke(); g.restore() }
     }
     g.restore()

@@ -2,13 +2,13 @@
 <template>
   <q-dialog :model-value="true" persistent position="bottom" @keydown.enter.prevent="next">
     <div class="story">
-      <img :key="line[0]" class="face" :class="line[0]" :src="faces[line[0]]" :alt="WHO[line[0]]">
+      <img :key="who" class="face" :class="who" :src="faces[who]" alt="">
       <div class="bubble">
-        <h3>{{ WHO[line[0]] }}</h3>
-        <p aria-live="polite">{{ line[1] }}</p>
+        <h3>{{ $t('who.' + who) }}</h3>
+        <p aria-live="polite">{{ $t(`story.${text}.${i}`) }}</p>
         <div class="row items-center justify-between no-wrap">
-          <q-btn flat no-caps dense padding="8px 10px" label="Прескочи" @click="$emit('done')" />
-          <q-btn class="big" unelevated autofocus :label="i < lines.length - 1 ? 'Напред' : last" @click="next" />
+          <q-btn flat no-caps dense padding="8px 10px" :label="$t('story.skip')" @click="$emit('done')" />
+          <q-btn class="big" unelevated autofocus :label="$t(i < lines.length - 1 ? 'story.next' : last)" @click="next" />
         </div>
       </div>
     </div>
@@ -16,7 +16,6 @@
 </template>
 <script setup>
 import { ref, computed } from 'vue'
-import { WHO } from '@/game/story.js'
 import { sfx } from '@/game/audio.js'
 import iskra from '@/assets/portrait-iskra.png'
 import iskraHappy from '@/assets/portrait-iskra_happy.png'
@@ -24,10 +23,10 @@ import pip from '@/assets/portrait-pip.png'
 import keeper from '@/assets/portrait-keeper.png'
 import hush from '@/assets/portrait-hush.png'
 const faces = { iskra, iskra_happy: iskraHappy, pip, keeper, hush }
-const p = defineProps({ lines: { type: Array, required: true }, last: { type: String, default: 'Тръгваме!' } })
+const p = defineProps({ lines: { type: Array, required: true }, text: { type: String, required: true }, last: { type: String, default: 'story.go' } })
 const emit = defineEmits(['done'])
 const i = ref(0)
-const line = computed(() => p.lines[i.value])
+const who = computed(() => p.lines[i.value])
 const next = () => { sfx('click'); if (i.value < p.lines.length - 1) i.value++; else emit('done') }
 </script>
 <style scoped lang="scss">

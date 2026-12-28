@@ -255,6 +255,7 @@ export class Engine {
   }
 
   lightLamp (l) {
+    if (!this.boss) for (const q of this.lamps) { if (q === l) break; q.on = true } // пропуснат по-ранен фенер се пали сам, за да няма задънен край
     l.on = true; this.spawn = { x: l.x, y: l.y }
     const n = this.lamps.filter((q) => q.on).length
     this.puffFx(l.x, l.y - 58, 22, '#ffd257')

@@ -36,6 +36,6 @@ for (const def of LEVELS) {
   // предмети вътре в стена?
   const stuck = items.filter((i) => !i.lamp && !i.box && e.solid(Math.floor(i.o.x / T), Math.floor(i.o.y / T))).map((i) => i.n)
   if (left.size || stuck.length) bad++
-  console.log(`Ниво ${def.id} „${def.name}“: ${left.size ? 'НЕДОСТИЖИМО ' + [...left].map((i) => `${i.n}@${(i.o.x / T).toFixed(1)},${(i.o.y / T).toFixed(1)}`).join(' ') : 'всичко е достижимо'} · предмети ${items.length} · състояния ${seen.size}${stuck.length ? ' · В СТЕНА ' + stuck : ''}`)
+  console.log(`Ниво ${def.id}: ${left.size ? 'НЕДОСТИЖИМО ' + [...left].map((i) => `${i.n}@${(i.o.x / T).toFixed(1)},${(i.o.y / T).toFixed(1)}`).join(' ') : 'всичко е достижимо'} · предмети ${items.length} · състояния ${seen.size}${stuck.length ? ' · В СТЕНА ' + stuck : ''}`)
 }
 process.exit(bad ? 1 : 0)

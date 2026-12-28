@@ -1,25 +1,31 @@
 <template>
   <main class="home">
     <canvas ref="cv" aria-hidden="true" />
+    <LangSwitch class="corner" />
     <div class="title">
-      <h1>Искра и<br>Тихият фар</h1>
-      <p>Островите посивяха. Запали фенерите и достави едно писмо, закъсняло със сто години.</p>
+      <h1>{{ $t('title1') }}<br>{{ $t('title2') }}</h1>
+      <p>{{ $t('home.lead') }}</p>
       <div class="btns">
-        <q-btn class="big" unelevated :label="started ? 'Продължи' : 'Играй'" :to="started ? '/pat' : '/nivo/1'" @click="unlock" />
-        <q-btn v-if="started" class="big alt" unelevated label="Нова игра" @click="ask = true" />
+        <q-btn class="big" unelevated :label="$t(started ? 'home.resume' : 'home.play')" :to="started ? '/pat' : '/nivo/1'" @click="unlock" />
+        <q-btn class="big alt" unelevated :icon="matHelp" :label="$t('home.help')" @click="help = true" />
+        <q-btn v-if="started" class="big alt" unelevated :label="$t('home.fresh')" @click="ask = true" />
       </div>
     </div>
-    <q-dialog v-model="ask"><div class="card confirm"><h2>Нова игра?</h2><p>Звездите, марките и покупките ще се изтрият.</p><div class="btns"><q-btn class="big alt" unelevated label="Отказ" @click="ask = false" /><q-btn class="big" unelevated label="Изтрий и започни" @click="fresh" /></div></div></q-dialog>
+    <q-dialog v-model="ask"><div class="sheet"><h2>{{ $t('home.askTitle') }}</h2><p class="ask">{{ $t('home.ask') }}</p><div class="btns two"><q-btn class="big alt" unelevated :label="$t('home.cancel')" @click="ask = false" /><q-btn class="big" unelevated :label="$t('home.wipe')" @click="fresh" /></div></div></q-dialog>
+    <HelpDialog v-model="help" />
   </main>
 </template>
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
+import { matQuestionMark as matHelp } from '@quasar/extras/material-icons'
+import LangSwitch from '@/components/LangSwitch.vue'
+import HelpDialog from '@/components/HelpDialog.vue'
 import { save, reset } from '@/stores/progress.js'
 import { unlock } from '@/game/audio.js'
 import { Engine, DT } from '@/game/engine.js'
 import { Renderer, loadSprites } from '@/game/renderer.js'
-const router = useRouter(); const cv = ref(null); const ask = ref(false)
+const router = useRouter(); const cv = ref(null); const ask = ref(false); const help = ref(false)
 const started = computed(() => Object.keys(save.stars).length > 0)
 function fresh () { reset(); router.push('/nivo/1') }
 let raf, ro, dead = false
@@ -43,10 +49,14 @@ onBeforeUnmount(() => { dead = true; cancelAnimationFrame(raf); ro?.disconnect()
 <style scoped lang="scss">
 .home { position: fixed; inset: 0; overflow: auto; background: #6cc4e2; }
 canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
-.title { position: relative; padding: clamp(28px, 9vh, 96px) clamp(20px, 6vw, 90px); max-width: 900px;
+.title { position: relative; padding: clamp(28px, 9vh, 96px) clamp(20px, 6vw, 90px); max-width: 1000px;
   h1 { font-size: clamp(46px, 9.5vw, 96px); line-height: .98; color: #fff8e6; -webkit-text-stroke: .12em var(--ink); stroke-linejoin: round; paint-order: stroke fill; }
   p { font-size: clamp(18px, 2.2vw, 22px); font-weight: 700; max-width: 22em; margin: 18px 0 24px; background: var(--paper); border-radius: 14px; padding: 10px 16px; width: fit-content; } }
+:lang(en) .title h1 { font-size: clamp(40px, 7.6vw, 82px); }
 .btns { display: flex; flex-wrap: wrap; gap: 14px; }
-.confirm { background: var(--paper); padding: 24px; }
+.corner { position: fixed; z-index: 1; top: calc(14px + env(safe-area-inset-top)); right: calc(20px + env(safe-area-inset-right)); }
+.ask { margin: 0; }
+.two { justify-content: center; }
+@media (max-width: 600px) { .title { padding-top: 76px; } }
 @media (max-height: 460px) { .title { padding-top: 16px; h1 { font-size: 52px; br { display: none; } } p { margin: 10px 0 14px; } } }
 </style>

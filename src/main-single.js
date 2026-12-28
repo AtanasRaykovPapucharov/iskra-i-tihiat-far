@@ -6,6 +6,8 @@ import { createRouter, createMemoryHistory } from 'vue-router'
 import 'quasar/src/css/index.sass'
 import '@/css/app.scss'
 import App from './App.vue'
+import { i18n, startLang } from './i18n/index.js'
 import routes from './router/routes.js'
 const router = createRouter({ history: createMemoryHistory(), routes })
-createApp(App).use(Quasar, { iconSet, plugins: { Dialog }, config: { brand: { primary: '#0f6b74', secondary: '#f0644a', accent: '#ffc93f', dark: '#17333f' } } }).use(router).mount('#q-app')
+const app = createApp(App).use(Quasar, { iconSet, plugins: { Dialog }, config: { brand: { primary: '#0f6b74', secondary: '#f0644a', accent: '#ffc93f', dark: '#17333f' } } }).use(i18n).use(router)
+startLang(); app.mount('#q-app')
