@@ -1,0 +1,35 @@
+{
+  "name": "iskra-i-tihiat-far",
+  "version": "1.0.0",
+  "productName": "Искра и Тихият фар",
+  "description": "Приказна платформена игра с Quasar и Vue 3",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "sprites": "node tools/build-sprites.mjs",
+    "test:levels": "node tools/check-levels.mjs && node tools/check-boss.mjs",
+    "build:single": "vite build --config vite.single.config.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/sofia-sans": "^6.0.0",
+    "@fontsource/yeseva-one": "^5.3.1",
+    "@quasar/extras": "^2.1.0",
+    "quasar": "^2.37.0",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7"
+  },
+  "devDependencies": {
+    "@quasar/app-vite": "^3.11.0",
+    "@quasar/vite-plugin": "^2.0.2",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "sass-embedded": "^1.109.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

@@ -1,0 +1,52 @@
+<template>
+  <main class="home">
+    <canvas ref="cv" aria-hidden="true" />
+    <div class="title">
+      <h1>Искра и<br>Тихият фар</h1>
+      <p>Островите посивяха. Запали фенерите и достави едно писмо, закъсняло със сто години.</p>
+      <div class="btns">
+        <q-btn class="big" unelevated :label="started ? 'Продължи' : 'Играй'" :to="started ? '/pat' : '/nivo/1'" @click="unlock" />
+        <q-btn v-if="started" class="big alt" unelevated label="Нова игра" @click="ask = true" />
+      </div>
+    </div>
+    <q-dialog v-model="ask"><div class="card confirm"><h2>Нова игра?</h2><p>Звездите, марките и покупките ще се изтрият.</p><div class="btns"><q-btn class="big alt" unelevated label="Отказ" @click="ask = false" /><q-btn class="big" unelevated label="Изтрий и започни" @click="fresh" /></div></div></q-dialog>
+  </main>
+</template>
+<script setup>
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { useRouter } from 'vue-router'
+import { save, reset } from '@/stores/progress.js'
+import { unlock } from '@/game/audio.js'
+import { Engine, DT } from '@/game/engine.js'
+import { Renderer, loadSprites } from '@/game/renderer.js'
+const router = useRouter(); const cv = ref(null); const ask = ref(false)
+const started = computed(() => Object.keys(save.stars).length > 0)
+function fresh () { reset(); router.push('/nivo/1') }
+let raf, ro, dead = false
+onMounted(async () => { // истинската игра се играе сама зад заглавието
+  const img = await loadSprites(); if (dead) return
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const e = new Engine(1, {}); e.enemies = []; e.level.signs = []; const r = new Renderer(cv.value, img, e, save.skin); r.demo = true
+  const h = e.hero; h.x = 22 * 32; h.y = 320; e.pip.x = h.x; e.pip.y = 260
+  for (const l of e.lamps) { l.on = true; l.r = l === e.lamps[0] && !still ? 0 : 900 }
+  let last = 0, acc = 0, t = 0
+  const frame = (now) => {
+    raf = requestAnimationFrame(frame); const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; acc += dt
+    while (acc >= DT) { t += DT; const c = t % 9; e.step({ right: c > 2.5 && c < 3.5, left: c > 7 && c < 8, jump: c > 2.9 && c < 3.2 }); acc -= DT }
+    r.draw(dt)
+  }
+  if (still) { for (let i = 0; i < 60; i++) e.step({}); r.draw(1) } else raf = requestAnimationFrame(frame)
+  ro = new ResizeObserver(() => { r.resize(); r.snap = true; r.draw(0) }); ro.observe(cv.value)
+})
+onBeforeUnmount(() => { dead = true; cancelAnimationFrame(raf); ro?.disconnect() })
+</script>
+<style scoped lang="scss">
+.home { position: fixed; inset: 0; overflow: auto; background: #6cc4e2; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+.title { position: relative; padding: clamp(28px, 9vh, 96px) clamp(20px, 6vw, 90px); max-width: 900px;
+  h1 { font-size: clamp(46px, 9.5vw, 96px); line-height: .98; color: #fff8e6; -webkit-text-stroke: .12em var(--ink); stroke-linejoin: round; paint-order: stroke fill; }
+  p { font-size: clamp(18px, 2.2vw, 22px); font-weight: 700; max-width: 22em; margin: 18px 0 24px; background: var(--paper); border-radius: 14px; padding: 10px 16px; width: fit-content; } }
+.btns { display: flex; flex-wrap: wrap; gap: 14px; }
+.confirm { background: var(--paper); padding: 24px; }
+@media (max-height: 460px) { .title { padding-top: 16px; h1 { font-size: 52px; br { display: none; } } p { margin: 10px 0 14px; } } }
+</style>

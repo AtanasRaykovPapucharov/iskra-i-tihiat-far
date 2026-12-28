@@ -1,0 +1,28 @@
+@import '@fontsource/yeseva-one/cyrillic-400.css';
+@import '@fontsource/yeseva-one/latin-400.css';
+@font-face { font-family: 'Sofia Sans'; font-weight: 1 1000; font-display: swap; src: url('@fontsource-variable/sofia-sans/files/sofia-sans-cyrillic-wght-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Sofia Sans'; font-weight: 1 1000; font-display: swap; src: url('@fontsource-variable/sofia-sans/files/sofia-sans-latin-wght-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2190-2193; }
+
+:root {
+  color-scheme: light;
+  --ink: #17333f; --paper: #fff8e6; --card: #ffffff; --sea: #0f6b74; --coral: #f0644a; --coral-d: #c23f29; --sun: #ffc93f; --sun-d: #d9941a; --sky: #9fdbe8;
+  --display: 'Yeseva One', Georgia, serif;
+}
+html, body { background: var(--sky); }
+body { font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.45; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; margin: 0; letter-spacing: 0; }
+h2 { font-size: 30px; } h3 { font-size: 21px; }
+.q-btn { font-family: inherit; }
+
+// Голям бутон с плътен ръб, като натиснат печат
+.big.q-btn { min-height: 54px; padding: 6px 26px; border-radius: 16px; font-size: 20px; font-weight: 800; text-transform: none; background: var(--sun); color: var(--ink); box-shadow: 0 5px 0 var(--sun-d); transition: transform .08s, box-shadow .08s;
+  &::before { box-shadow: none; }
+  &:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--sun-d); }
+  &.alt { background: #fff; box-shadow: 0 5px 0 #b9d3d6; &:active { box-shadow: 0 1px 0 #b9d3d6; } }
+  &.q-btn--disabled, &.disabled { opacity: 1 !important; background: #dfe7e6; color: #5a6d74; box-shadow: 0 5px 0 #c3cfcf; } }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.card { background: var(--card); border-radius: 20px; padding: 18px; }
+.coins { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; font-variant-numeric: tabular-nums; img { width: 26px; height: 26px; } }
+.wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 20px 16px 110px; }
+.stars { display: inline-flex; gap: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
