@@ -2,6 +2,7 @@
   <main class="home">
     <canvas ref="cv" aria-hidden="true" />
     <LangSwitch class="corner" />
+    <HubBack float />
     <div class="title">
       <h1>{{ $t('title1') }}<br>{{ $t('title2') }}</h1>
       <p>{{ $t('home.lead') }}</p>
@@ -16,6 +17,7 @@
   </main>
 </template>
 <script setup>
+import HubBack from '@/components/HubBack.vue'
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import { matQuestionMark as matHelp } from '@quasar/extras/material-icons'

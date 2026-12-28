@@ -6,6 +6,22 @@
     <meta name="description" content="<%= productDescription %>">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <link rel="icon" type="image/png" href="icon.png">
+      <!-- Game Book Hub: официалният адрес е https://gamebookhub.com/iskra/ -->
+    <link rel="canonical" href="https://gamebookhub.com/iskra/" />
+    <meta property="og:url" content="https://gamebookhub.com/iskra/" />
+    <meta property="og:image" content="https://gamebookhub.com/og/iskra.jpg" />
+    <script>
+      // пазачът (middleware.js) слага ?gbh_c=1 при пренасочване от служебния адрес – махаме го от адреса
+      ;(function () {
+        try {
+          var u = new URL(location.href)
+          if (u.searchParams.has('gbh_c')) {
+            u.searchParams.delete('gbh_c')
+            history.replaceState(history.state, '', u.pathname + u.search + u.hash)
+          }
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <!-- quasar:entry-point -->
