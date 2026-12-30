@@ -2,7 +2,7 @@
   <q-layout view="hHh lpR fFf" class="hub">
     <q-header class="top">
       <div class="bar">
-        <HubBack />
+        <gbh-hub-link to="games"></gbh-hub-link>
         <q-btn flat round :icon="matHome" :aria-label="$t('nav.home')" to="/" />
         <q-space />
         <span class="coins" role="img" :aria-label="$t('nav.starsAll', { n: starsTotal })"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3 1.8 9.3l7.1-.9z" fill="#ffc93f" stroke="#a8611d" stroke-width="1.6" stroke-linejoin="round" /></svg>{{ starsTotal }}/30</span>
@@ -24,7 +24,6 @@
   </q-layout>
 </template>
 <script setup>
-import HubBack from '@/components/HubBack.vue'
 import { ref } from 'vue'
 import HelpDialog from '@/components/HelpDialog.vue'
 import SettingsPanel from '@/components/SettingsPanel.vue'
